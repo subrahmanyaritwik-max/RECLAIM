@@ -7,10 +7,35 @@ RECLAIM AI is a full-stack, AI-powered Lost & Found investigation platform built
 - **`project/`**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Drizzle ORM (Neon PostgreSQL + `pgvector`), Better Auth, and Cloudinary image storage.
 - **`ai-service/`**: Python FastAPI + LangGraph service running CLIP (`openai/clip-vit-base-patch32`), Sentence Transformers (`sentence-transformers/all-MiniLM-L6-v2`), multi-signal evidence scoring, and a 3-agent LangGraph investigation workflow.
 
+## Challenge Vertical and Personas
+
+**Vertical:** campus lost-and-found. RECLAIM AI helps university students reconnect with lost belongings while protecting private ownership clues. Students can report lost or found items; campus staff can moderate reports and help resolve disputes.
+
+## Approach and Decision Logic
+
+The system compares a lost-item report with found-item reports using up to six signals: image similarity, description meaning, category, campus location, time compatibility, and distinctive traits. It combines the available signals into a confidence score, lowers confidence when key evidence conflicts, and ranks candidates for review. If image embeddings are unavailable, the scoring weights are adjusted across the remaining signals.
+
+An AI investigation then summarizes supporting and conflicting evidence and prepares private verification questions. AI scores are leads, not proof of ownership: a claimant must answer verification questions, and people remain responsible for confirming a safe handover.
+
+## How It Works
+
+1. A student submits a lost or found report with its description, time, campus location, and optional photo.
+2. The AI service extracts image and text features and ranks opposite-type reports as possible matches.
+3. The owner reviews a match and answers private questions that are not shown to the finder.
+4. The parties confirm the handover; staff tools support moderation and dispute review.
+
+## Assumptions and Limitations
+
+- Reports contain reasonably accurate descriptions, locations, and timestamps; photos are optional.
+- Campus locations and proximity are based on the configured campus data, not live device tracking.
+- AI output can be incomplete or incorrect. A match does not establish ownership, and people must review evidence and confirm recovery.
+- The web app depends on external PostgreSQL, Cloudinary, and AI-service deployments for their respective features. The AI service is separate from the Vercel-hosted Next.js app.
+- Demo users and sample listings are for local demonstration only; configure production services and credentials before real use.
+
 ## Local Setup
 
 ### 1. Environment Variables
-Copy `.env.example` to `.env.local` in `project/` and `.env.example` to `.env` in `ai-service/`, then fill in:
+Copy `project/.env.example` to `project/.env.local` and `ai-service/.env.example` to `ai-service/.env`, then fill in:
 - `DATABASE_URL` (Neon PostgreSQL connection string)
 - `BETTER_AUTH_SECRET`
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
