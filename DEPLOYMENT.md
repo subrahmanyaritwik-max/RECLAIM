@@ -1,5 +1,12 @@
 # RECLAIM AI — Deployment Guide (Google Cloud Run)
 
+## Deploy the Next.js App to Vercel
+1. Import the GitHub repository into Vercel and set **Root Directory** to `project`.
+2. Keep the Next.js framework preset and default install/build commands.
+3. Add the variables from `project/.env.example` in the Vercel project settings. Replace all placeholder values with your service credentials. The app URL is `https://reclaim-ten-psi.vercel.app`.
+4. Deploy the FastAPI AI service separately using the Cloud Run instructions below, then set `AI_SERVICE_URL` to its public URL and `AI_SERVICE_API_KEY` to the same shared secret configured on that service.
+5. Run `npm run db:push` from `project/` against the production `DATABASE_URL` before using the app. Seed demo data only if it is wanted in production.
+
 ## 1. Neon PostgreSQL
 1. Create a Neon project and copy the pooled `DATABASE_URL` (`?sslmode=require`).
 2. Ensure `pgvector` is enabled (`CREATE EXTENSION IF NOT EXISTS vector;` — also executed automatically by `npm run db:seed`).
