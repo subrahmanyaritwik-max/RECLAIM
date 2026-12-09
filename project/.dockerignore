@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.git/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+*.log
+tests/
+coverage/
+pnpm-lock.yaml
+pnpm-workspace.yaml
